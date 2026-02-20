@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>.LAB Studios — Interactive Coding Courses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050709;--bg2:rgba(12,16,26,.85);--bg3:#0d1117;
+  --t1:#e2e8f0;--t2:#8b9ab5;--t3:#4a5568;
+  --bdr:rgba(56,189,248,.08);--bdr2:rgba(56,189,248,.15);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden}
+
+/* ═══ AMBIENT BACKGROUND ═══ */
+.ambient{position:fixed;inset:0;z-index:0;overflow:hidden}
+.ambient .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;animation:orbFloat 20s ease-in-out infinite}
+.ambient .orb:nth-child(1){width:500px;height:500px;background:radial-gradient(circle,rgba(56,189,248,.25),transparent 70%);top:-10%;left:-5%;animation-duration:25s}
+.ambient .orb:nth-child(2){width:400px;height:400px;background:radial-gradient(circle,rgba(168,85,247,.2),transparent 70%);top:30%;right:-8%;animation-duration:30s;animation-delay:-5s}
+.ambient .orb:nth-child(3){width:350px;height:350px;background:radial-gradient(circle,rgba(56,189,248,.15),transparent 70%);bottom:-5%;left:30%;animation-duration:22s;animation-delay:-10s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(30px,-40px) scale(1.05)}50%{transform:translate(-20px,30px) scale(.95)}75%{transform:translate(40px,20px) scale(1.03)}}
+
+.noise{position:fixed;inset:0;z-index:1;opacity:.03;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:128px 128px}
+
+.grid-lines{position:fixed;inset:0;z-index:1;
+  background-image:linear-gradient(rgba(56,189,248,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.025) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(0,0,0,.4),transparent 70%)}
+
+/* ═══ NAV BAR ═══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(5,7,9,.7);backdrop-filter:blur(20px) saturate(1.5);
+  border-bottom:1px solid rgba(56,189,248,.06);padding:0 32px;height:56px;
+  display:flex;align-items:center;justify-content:space-between}
+nav .nav-logo{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:800;
+  background:linear-gradient(135deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+nav .nav-logo span{-webkit-text-fill-color:#4a5568;font-weight:400;font-size:11px;letter-spacing:2px;margin-left:6px}
+nav .nav-links{display:flex;gap:24px}
+nav .nav-links a{color:var(--t3);font-size:13px;font-weight:500;text-decoration:none;transition:color .2s;letter-spacing:.5px}
+nav .nav-links a:hover{color:var(--t1)}
+nav .nav-badge{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 10px;border-radius:99px;
+  background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(129,140,248,.12));
+  border:1px solid rgba(56,189,248,.15);color:#38bdf8;letter-spacing:1px}
+
+/* ═══ HERO ═══ */
+.hero{position:relative;z-index:10;text-align:center;padding:140px 20px 60px;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:#38bdf8;letter-spacing:1.5px;text-transform:uppercase;
+  padding:6px 16px;border-radius:99px;
+  background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(129,140,248,.08));
+  border:1px solid rgba(56,189,248,.15);margin-bottom:28px;animation:fadeUp .7s ease-out .1s both}
+.hero-badge .pulse{width:6px;height:6px;border-radius:50%;background:#38bdf8;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+.hero h1{font-family:'JetBrains Mono',monospace;font-size:clamp(40px,8vw,80px);font-weight:800;letter-spacing:-3px;line-height:.95;
+  animation:heroIn .8s ease-out .2s both}
+.hero h1 .dot{background:linear-gradient(135deg,#38bdf8,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero h1 .lab{color:var(--t1)}
+.hero h1 .dim{color:var(--t3);font-weight:400;font-size:.35em;display:block;letter-spacing:6px;margin-top:8px}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+.hero p{font-size:clamp(15px,2.2vw,19px);color:var(--t2);margin-top:20px;line-height:1.6;font-weight:300;
+  animation:fadeUp .7s ease-out .4s both;max-width:520px;margin-left:auto;margin-right:auto}
+
+.hero-stats{display:flex;justify-content:center;gap:48px;margin-top:40px;animation:fadeUp .7s ease-out .55s both}
+.hero-stat{text-align:center;position:relative}
+.hero-stat::after{content:'';position:absolute;right:-24px;top:50%;transform:translateY(-50%);width:1px;height:28px;background:var(--bdr2)}
+.hero-stat:last-child::after{display:none}
+.hero-stat-n{font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:800;
+  background:linear-gradient(135deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-stat-l{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:2px;margin-top:4px;font-weight:500}
+
+/* ═══ COURSES SECTION ═══ */
+.courses{position:relative;z-index:10;max-width:1200px;margin:20px auto 100px;padding:0 24px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:32px;animation:fadeUp .6s ease-out .6s both}
+.section-line{flex:1;height:1px;background:linear-gradient(90deg,var(--bdr2),transparent)}
+.section-tag{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--t3);
+  padding:6px 14px;border:1px solid var(--bdr);border-radius:6px;background:rgba(12,16,26,.6);white-space:nowrap}
+
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+
+/* ═══ CARD ═══ */
+.card{
+  position:relative;
+  background:rgba(12,16,26,.6);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.04);
+  border-radius:20px;
+  padding:32px 20px 24px;
+  cursor:pointer;
+  transition:all .35s cubic-bezier(.4,0,.2,1);
+  text-decoration:none;
+  display:flex;flex-direction:column;align-items:center;
+  overflow:hidden;
+  animation:cardIn .5s ease-out both;
+}
+.card .glow{position:absolute;inset:-1px;border-radius:20px;opacity:0;transition:opacity .4s;
+  background:conic-gradient(from var(--angle,0deg) at 50% 50%, transparent 0%, var(--ac) 10%, transparent 20%);
+  z-index:-1;filter:blur(1px)}
+.card::before{content:'';position:absolute;inset:0;border-radius:20px;opacity:0;transition:opacity .35s;
+  background:radial-gradient(circle 150px at var(--mx,50%) var(--my,50%),var(--ag),transparent 70%)}
+.card:hover::before{opacity:1}
+.card:hover .glow{opacity:.6;animation:rotate 3s linear infinite}
+@keyframes rotate{to{--angle:360deg}}
+@property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+.card:hover{border-color:rgba(255,255,255,.1);transform:translateY(-6px) scale(1.02);
+  box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 40px var(--ag)}
+
+.card-icon{
+  width:64px;height:64px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--ab),rgba(255,255,255,.02));
+  border:1px solid var(--ad);
+  margin-bottom:18px;transition:all .35s;position:relative;z-index:1;
+}
+.card-icon img{width:36px;height:36px;object-fit:contain;transition:all .35s}
+.card:hover .card-icon{transform:scale(1.1) translateY(-2px);box-shadow:0 8px 24px var(--ag);border-color:var(--ac)}
+.card:hover .card-icon img{filter:drop-shadow(0 0 12px var(--ag))}
+
+.card-name{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--t1);
+  letter-spacing:-.2px;position:relative;z-index:1;transition:color .3s}
+.card-name span{opacity:.3;font-weight:400}
+.card:hover .card-name{color:#fff}
+.card-sub{font-size:11px;color:var(--t3);margin-top:5px;position:relative;z-index:1;font-weight:400}
+.card-lessons{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ac);margin-top:14px;
+  padding:4px 12px;border-radius:99px;background:var(--ab);border:1px solid var(--ad);position:relative;z-index:1;
+  letter-spacing:.5px;font-weight:500;transition:all .3s}
+.card:hover .card-lessons{background:var(--ac);color:#000;border-color:var(--ac);font-weight:700}
+
+/* Card themes */
+.card[data-l="py"]{--ac:#3776ab;--ag:rgba(55,118,171,.2);--ab:rgba(55,118,171,.08);--ad:rgba(55,118,171,.15)}
+.card[data-l="lu"]{--ac:#818cf8;--ag:rgba(129,140,248,.18);--ab:rgba(129,140,248,.08);--ad:rgba(129,140,248,.15)}
+.card[data-l="js"]{--ac:#f7df1e;--ag:rgba(247,223,30,.12);--ab:rgba(247,223,30,.05);--ad:rgba(247,223,30,.1)}
+.card[data-l="ts"]{--ac:#3178c6;--ag:rgba(49,120,198,.2);--ab:rgba(49,120,198,.08);--ad:rgba(49,120,198,.15)}
+.card[data-l="cs"]{--ac:#2965f1;--ag:rgba(41,101,241,.18);--ab:rgba(41,101,241,.08);--ad:rgba(41,101,241,.15)}
+.card[data-l="ht"]{--ac:#e34f26;--ag:rgba(227,79,38,.18);--ab:rgba(227,79,38,.08);--ad:rgba(227,79,38,.15)}
+.card[data-l="cc"]{--ac:#a8b9cc;--ag:rgba(168,185,204,.12);--ab:rgba(168,185,204,.05);--ad:rgba(168,185,204,.1)}
+.card[data-l="cp"]{--ac:#00599c;--ag:rgba(0,89,156,.2);--ab:rgba(0,89,156,.08);--ad:rgba(0,89,156,.15)}
+.card[data-l="jv"]{--ac:#f89820;--ag:rgba(248,152,32,.18);--ab:rgba(248,152,32,.08);--ad:rgba(248,152,32,.15)}
+.card[data-l="rs"]{--ac:#ce422b;--ag:rgba(206,66,43,.18);--ab:rgba(206,66,43,.08);--ad:rgba(206,66,43,.15)}
+
+/* ═══ BOTTOM CTA ═══ */
+.cta{position:relative;z-index:10;text-align:center;padding:60px 20px 80px;max-width:600px;margin:0 auto}
+.cta p{font-size:14px;color:var(--t3);line-height:1.7}
+.cta a{color:var(--t2);text-decoration:none;border-bottom:1px solid var(--bdr2);transition:all .2s}
+.cta a:hover{color:#38bdf8;border-color:#38bdf8}
+.cta .footer-line{width:40px;height:1px;background:var(--bdr2);margin:20px auto}
+.cta .copyright{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);letter-spacing:1px;margin-top:16px}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+.card:nth-child(1){animation-delay:.35s}.card:nth-child(2){animation-delay:.4s}.card:nth-child(3){animation-delay:.45s}
+.card:nth-child(4){animation-delay:.5s}.card:nth-child(5){animation-delay:.55s}.card:nth-child(6){animation-delay:.6s}
+.card:nth-child(7){animation-delay:.65s}.card:nth-child(8){animation-delay:.7s}.card:nth-child(9){animation-delay:.75s}
+.card:nth-child(10){animation-delay:.8s}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+  nav{padding:0 16px;height:48px}nav .nav-links{display:none}
+  .hero{padding:110px 16px 40px}
+  .hero-stats{gap:28px}.hero-stat::after{right:-14px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card{padding:24px 16px;border-radius:16px}
+  .card-icon{width:52px;height:52px;border-radius:12px}.card-icon img{width:30px;height:30px}
+}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="ambient">
+  <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+</div>
+<div class="noise"></div>
+<div class="grid-lines"></div>
+
+<nav>
+  <div class="nav-logo">.LAB<span>STUDIOS</span></div>
+  <div class="nav-links">
+    <a href="#courses">Courses</a>
+
+  </div>
+  <div class="nav-badge">10 COURSES</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge"><span class="pulse"></span> FREE &amp; OPEN SOURCE</div>
+  <h1><span class="dot">.</span><span class="lab">LAB</span><span class="dim">by 0-HELLO Studios</span></h1>
+  <p>Master programming with interactive lessons, live code editors, and hands-on robot challenges. From Python to Rust — learn by doing.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-n">10</div><div class="hero-stat-l">Courses</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">226</div><div class="hero-stat-l">Lessons</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">10</div><div class="hero-stat-l">Robot Levels</div></div>
+  </div>
+</section>
+
+<section class="courses" id="courses">
+  <div class="section-header">
+    <div class="section-line"></div>
+    <div class="section-tag">// select a course</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="cta">
+  <p>All courses run entirely in your browser. No accounts, no installs, no tracking. Just code.</p>
+  <div class="footer-line"></div>
+  <p class="copyright">Built by <a href="https://0-hello-studios.github.io" target="_blank">0-HELLO Studios</a></p>
+</div>
+
+<script>
+const D="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
+const C=[
+  {id:"py",n:"PYTHON",s:"General Purpose",l:40,u:"https://0-hello-studios.github.io/PYTHON.lab/",ic:D+"python/python-original.svg"},
+  {id:"lu",n:"LUAU",s:"Roblox Engine",l:28,u:"https://0-hello-studios.github.io/LUAU.lab/",ic:D+"lua/lua-original.svg"},
+  {id:"js",n:"JavaScript",s:"Web & Beyond",l:27,u:"https://0-hello-studios.github.io/JAVASCRIPT.lab/",ic:D+"javascript/javascript-original.svg"},
+  {id:"ts",n:"TypeScript",s:"Typed JavaScript",l:18,u:"https://0-hello-studios.github.io/TypeScript.lab/",ic:D+"typescript/typescript-original.svg"},
+  {id:"cs",n:"CSS",s:"Styling & Layout",l:25,u:"https://0-hello-studios.github.io/CSS.lab/",ic:D+"css3/css3-original.svg"},
+  {id:"ht",n:"HTML",s:"Web Structure",l:24,u:"https://0-hello-studios.github.io/HTML.lab/",ic:D+"html5/html5-original.svg"},
+  {id:"cc",n:"C",s:"Systems Language",l:23,u:"https://0-hello-studios.github.io/C.lab/",ic:D+"c/c-original.svg"},
+  {id:"cp",n:"C++",s:"Performance & OOP",l:22,u:"https://0-hello-studios.github.io/C-.lab/",ic:D+"cplusplus/cplusplus-original.svg"},
+  {id:"jv",n:"JAVA",s:"Enterprise & Apps",l:21,u:"https://0-hello-studios.github.io/JAVA.lab/",ic:D+"java/java-original.svg"},
+  {id:"rs",n:"RUST",s:"Safe & Fast",l:20,u:"https://0-hello-studios.github.io/RUST.lab/",ic:D+"rust/rust-original.svg"},
+];
+const g=document.getElementById('grid');
+C.forEach(c=>{
+  const a=document.createElement('a');
+  a.className='card';a.href=c.u;a.target='_blank';a.dataset.l=c.id;
+  a.innerHTML=`<div class="glow"></div><div class="card-icon"><img src="${c.ic}" alt="${c.n}" loading="lazy"></div><div class="card-name">${c.n}<span>.LAB</span></div><div class="card-sub">${c.s}</div><div class="card-lessons">${c.l} lessons</div>`;
+  a.addEventListener('mousemove',e=>{
+    const r=a.getBoundingClientRect();
+    a.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    a.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+  g.appendChild(a);
+});
+
+// Rust icon is dark — invert it for dark bg
+document.querySelector('[data-l="rs"] .card-icon img').style.filter='invert(1)';
+</script>
+</body>
+</html>
